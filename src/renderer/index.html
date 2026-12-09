@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:;" />
+  <title>盯盘小助手</title>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <div id="app" class="app">
+    <header class="bar" id="bar">
+      <span class="brand" id="brand">盯盘</span>
+      <span class="spacer"></span>
+      <button class="icon-btn" id="btn-refresh" title="立即刷新">⟳</button>
+      <button class="icon-btn" id="btn-settings" title="设置">⚙</button>
+      <button class="icon-btn" id="btn-hide" title="隐藏">✕</button>
+    </header>
+
+    <main class="list" id="list"></main>
+
+    <section class="settings" id="settings" hidden>
+      <div class="tabs">
+        <button class="tab active" data-tab="watch">自选</button>
+        <button class="tab" data-tab="style">外观</button>
+        <button class="tab" data-tab="behavior">行为</button>
+      </div>
+
+      <div class="tab-body" id="tab-watch">
+        <div class="add-row">
+          <input id="add-input" type="text" placeholder="代码/名称，如 600519、AAPL、CL、黄金" autocomplete="off" />
+          <button id="add-btn" class="primary">添加</button>
+        </div>
+        <div class="hits" id="hits" hidden></div>
+        <div class="watch-list" id="watch-list"></div>
+        <p class="hint">支持 A股 600519 / 港股 hk00700 / 美股 AAPL / 韩股 kr005930 / 期货 RB0、CL、黄金 / 指数 nasdaq、KOSPI</p>
+      </div>
+
+      <div class="tab-body" id="tab-style" hidden>
+        <div class="field"><label>背景色</label><input type="color" id="c-bg" /></div>
+        <div class="field"><label>文字色</label><input type="color" id="c-text" /></div>
+        <div class="field"><label>上涨色</label><input type="color" id="c-up" /></div>
+        <div class="field"><label>下跌色</label><input type="color" id="c-down" /></div>
+        <div class="field"><label>字号</label><input type="range" id="r-font" min="10" max="20" step="1" /><span id="v-font" class="val"></span></div>
+        <div class="field"><label>行高</label><input type="range" id="r-row" min="16" max="40" step="1" /><span id="v-row" class="val"></span></div>
+        <div class="field"><label>宽度</label><input type="range" id="r-width" min="200" max="460" step="10" /><span id="v-width" class="val"></span></div>
+        <div class="field"><label>行数</label><input type="range" id="r-rows" min="3" max="24" step="1" /><span id="v-rows" class="val"></span></div>
+        <div class="field"><label>不透明度</label><input type="range" id="r-opacity" min="20" max="100" step="5" /><span id="v-opacity" class="val"></span></div>
+        <div class="field"><label>圆角</label><input type="range" id="r-radius" min="0" max="16" step="1" /><span id="v-radius" class="val"></span></div>
+        <div class="field"><label>红涨绿跌</label><input type="checkbox" id="c-redup" /></div>
+        <div class="field"><label>价格加粗</label><input type="checkbox" id="c-bold" /></div>
+        <div class="presets">
+          <span class="hint">预设：</span>
+          <button class="mini" data-preset="stealth">隐蔽</button>
+          <button class="mini" data-preset="dark">深色</button>
+          <button class="mini" data-preset="light">浅色</button>
+          <button class="mini" data-preset="green">护眼</button>
+        </div>
+      </div>
+
+      <div class="tab-body" id="tab-behavior" hidden>
+        <div class="field"><label>快捷键</label><input type="text" id="i-hotkey" placeholder="Ctrl+Shift+D" /></div>
+        <div class="field"><label>刷新(秒)</label><input type="range" id="r-poll" min="5" max="60" step="1" /><span id="v-poll" class="val"></span></div>
+        <div class="field"><label>窗口置顶</label><input type="checkbox" id="c-top" /></div>
+        <p class="hint">快捷键格式示例：Ctrl+Shift+D、Alt+`、CommandOrControl+Shift+M。修改后立即生效。</p>
+      </div>
+    </section>
+
+    <div class="toast" id="toast" hidden></div>
+  </div>
+  <script src="./app.js"></script>
+</body>
+</html>

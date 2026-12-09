@@ -1,0 +1,80 @@
+{
+  "name": "dingpan-pal",
+  "productName": "盯盘小助手",
+  "version": "1.0.0",
+  "description": "小巧的多市场盯盘工具：A股、内外盘期货、美股、韩股、全球指数（新浪+腾讯行情源）",
+  "main": "dist/main/index.js",
+  "license": "MIT",
+  "private": true,
+  "author": {
+    "name": "dingpan-pal",
+    "email": "dev@example.com"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.node.json && node scripts/build-renderer.js",
+    "start": "npm run build && electron .",
+    "run": "electron .",
+    "dev": "npm run build && electron . --dev",
+    "test": "node scripts/test-codes.js && node scripts/test-order.js && node scripts/test-quotes.js",
+    "icon": "node scripts/make-icon.js",
+    "prep:release": "node scripts/prepare-release.js",
+    "pack": "npm run build && npm run prep:release && node scripts/run-builder.js --dir",
+    "dist": "npm run build && npm run prep:release && node scripts/run-builder.js",
+    "dist:portable": "npm run build && npm run prep:release && node scripts/run-builder.js portable"
+  },
+  "build": {
+    "appId": "com.dingpan.pal",
+    "productName": "盯盘小助手",
+    "copyright": "Copyright © 2026",
+    "directories": {
+      "output": "release",
+      "buildResources": "build"
+    },
+    "files": [
+      "dist/**/*",
+      "assets/**/*",
+      "package.json"
+    ],
+    "extraMetadata": {
+      "main": "dist/main/index.js"
+    },
+    "win": {
+      "icon": "build/icon.ico",
+      "target": [
+        {
+          "target": "nsis",
+          "arch": ["x64"]
+        }
+      ],
+      "artifactName": "${productName}-${version}-${arch}-setup.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "allowElevation": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "盯盘小助手",
+      "installerIcon": "build/icon.ico",
+      "uninstallerIcon": "build/icon.ico",
+      "installerHeaderIcon": "build/icon.ico",
+      "deleteAppDataOnUninstall": false,
+      "language": "2052"
+    },
+    "portable": {
+      "artifactName": "${productName}-${version}-portable.${ext}"
+    },
+    "compression": "maximum",
+    "electronDownload": {
+      "cache": ".cache/electron"
+    }
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "electron": "^45.6.1",
+    "electron-builder": "^26.18.0",
+    "esbuild": "^0.28.2",
+    "typescript": "^5.7.2"
+  }
+}

@@ -1,0 +1,11 @@
+node_modules/
+dist/
+release/
+release-*/
+release.bak-*/
+.release-output
+.cache/
+.temp/
+*.log
+.DS_Store
+Thumbs.db
